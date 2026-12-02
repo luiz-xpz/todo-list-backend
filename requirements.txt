@@ -1,7 +1,7 @@
 fastapi==0.141.1
 uvicorn[standard]==0.52.4
 sqlalchemy==2.0.52
-psycopg2-binary==2.9.10     #Dirver d PostgreSQL
+psycopg2-binary==2.9.13     #Dirver d PostgreSQL
 pydantic[email]==2.13.5
 python-dotenv==1.2.3          
 bcrypt==5.0.0               #hash de senha
@@ -10,5 +10,5 @@ pandas==3.0.6               #análise de dados da página Analytics (instala o n
 httpx==0.28.1               #cliente HTTP: a API usa para falar com o Resend
 
 
-#somente para desenvolvimento e testes
+#somente para desenvolvimen to e testes
 pytest==9.1.1
