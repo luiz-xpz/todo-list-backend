@@ -1,9 +1,9 @@
 fastapi==0.141.1
 uvicorn[standard]==0.52.4
 sqlalchemy==2.0.52
-psycopg[binary]==3.3.6     #Dirver d PostgreSQL
+psycopg2-binary==2.9.10     #Dirver d PostgreSQL
 pydantic[email]==2.13.5
-python-dotenv==1.2.1          
+python-dotenv==1.2.3          
 bcrypt==5.0.0               #hash de senha
 PyJWT==2.15.1               #tokens de autenticação
 pandas==3.0.6               #análise de dados da página Analytics (instala o numpy junto)
