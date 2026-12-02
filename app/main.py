@@ -12,6 +12,7 @@ from app.core.exceptions import (
     AcessoNaoAutorizado,
     EmailJaCadastrado,
     ErroDeDominio,
+    FalhaNoEnvioDeEmail,
     NaoAutenticado,
     RecursosNaoEncontrado,
     RegraDeNegocioViolada,
@@ -24,6 +25,7 @@ STATUS_POR_ERRO: tuple[tuple[type[ErroDeDominio], int], ...] = (
     (NaoAutenticado, 401),
     (AcessoNaoAutorizado, 403),
     (RegraDeNegocioViolada, 422),
+    (FalhaNoEnvioDeEmail, 503), 
     (ErroDeDominio, 400),
 )
 
@@ -55,8 +57,15 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=list(obter_configuracao().origens_permitidas),
-    allow_credentials=False, # o token vai no cabeçalho, não em cookie
+    allow_origins=list(set(obter_configuracao().origens_permitidas) | {
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:5500",
+        "http://127.0.0.1:5500",
+    }),
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
     expose_headers=["X-Total-Count"],

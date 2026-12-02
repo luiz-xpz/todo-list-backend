@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 from dataclasses import dataclass
-from app.core.exceptions import EmailJaCadastrado, CredenciaisInvalidas
+from app.core.exceptions import (
+    EmailJaCadastrado,
+    CredenciaisInvalidas,
+    TokenInvalido,
+)
 from app.core.security import HashDeSenha, TokenEmitido, TokenJWT
 from app.models import Usuario
 from app.repositories import UsuarioRepositorio

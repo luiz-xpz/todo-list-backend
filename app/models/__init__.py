@@ -13,6 +13,7 @@ construção destes 14 dias fez o caminho oposto: `normalizar_email`,
 #Importar as entidades aqui registra as tabelas no SQLAlchemy (é o que
 # `cria_tabelas()` usa) e permite escrever `from app.modules import Usuario`.
 from app.models.tarefa import Tarefa
+from app.models.token_redefinicao import TokenRedefinicao
 from app.models.usuario import Usuario
 
-__all__ = ["Tarfa", "Usuario"]
+__all__ = ["Tarefa", "TokenRedefinicao", "Usuario"] 
